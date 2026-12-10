@@ -63,12 +63,11 @@ td:last-child{min-width:48px}
 </style></head><body>
 <div class="app"><aside><div class="brand"><span class="nn" id="nn">NN</span><div><b>TI3062</b><small>Proyecto integrador cloud</small></div></div>
 <nav id="nav" aria-label="Secciones"></nav>
-  <a class="inc-link" href="/incidencias/" aria-label="Abrir Gestión de incidencias">
+  <a class="inc-link" href="http://ec2-32-200-169-251.compute-1.amazonaws.com/incidencias/" aria-label="Abrir Gestión de incidencias">
     <span class="inc-dot" aria-hidden="true"></span><span>Gestión de incidencias</span><span class="inc-arrow" aria-hidden="true">↗</span>
   </a>
 <div class="sa"><button onclick="exp()">Exportar JSON</button><button onclick="document.getElementById('f').click()">Importar JSON</button></div>
 <input id="f" type="file" accept=".json" hidden onchange="imp(this.files[0])"></aside>
-<section><div class="top"><div id="ttl"></div><button class="pdf" onclick="pdf()">Generar PDF</button></div><main id="m"></main></section></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
 <script>
