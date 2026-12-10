@@ -61,13 +61,14 @@ td:last-child{min-width:48px}
 @media(max-width:860px){.app{grid-template-columns:1fr}aside{position:static;height:auto}nav{flex-direction:row;overflow-x:auto}nav::before{display:none}nav button{white-space:nowrap}.hero{grid-template-columns:1fr}.top,main{padding-left:14px;padding-right:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<div class="app"><aside><div class="brand"><span class="nn" id="nn">NN</span><div><b>TI3062</b><small>Proyecto integrador cloud</small></div></div>
+<div class="app"><aside><div class="brand"><span class="nn" id="nn">18</span><div><b>TI3062</b><small>Proyecto integrador cloud</small></div></div>
 <nav id="nav" aria-label="Secciones"></nav>
-  <a class="inc-link" href="http://ec2-32-200-169-251.compute-1.amazonaws.com/incidencias/" aria-label="Abrir Gestión de incidencias">
+  <a class="inc-link" href="incidencias/" aria-label="Abrir Gestión de incidencias">
     <span class="inc-dot" aria-hidden="true"></span><span>Gestión de incidencias</span><span class="inc-arrow" aria-hidden="true">↗</span>
   </a>
 <div class="sa"><button onclick="exp()">Exportar JSON</button><button onclick="document.getElementById('f').click()">Importar JSON</button></div>
 <input id="f" type="file" accept=".json" hidden onchange="imp(this.files[0])"></aside>
+<section><div class="top"><div id="ttl"></div><button class="pdf" onclick="pdf()">Generar PDF</button></div><main id="m"></main></section></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
 <script>
@@ -93,16 +94,25 @@ const TABS=[
 ['Implementación',['bit'],[['d.az','Zona de disponibilidad y justificación',1],['d.resp','Respaldo automatizado (cron) y restauración probada',1],['d.snap','Snapshots de volúmenes',1]]],
 ['Validación',['pru','hall']],
 ['Cierre',['rie','mej'],[['cia.c','CIA · Confidencialidad: controles',1],['cia.i','CIA · Integridad: controles',1],['cia.d','CIA · Disponibilidad: controles',1],['gob','Coherencia con Gobierno TI (identidad, acceso, monitoreo, continuidad, respaldo)',1]]]];
-const seed=()=>({meta:{},p:{},d:{},cia:{},hitos:[],tareas:[],reqs:[],cloud:[],nist:[],bit:[],hall:[],rie:[],mej:[],
-pru:[['P1','Acceso a la aplicación desde Internet (80/443)','Aplicación operativa, inserta y lista datos'],['P2','Escaneo nmap a bd desde el exterior','Sin acceso; sin IP pública'],['P3','Conexión web → BD con usuario de aplicación','Exitosa solo desde web-NN'],['P4','Salida a Internet desde bd-NN','Falla'],['P5','SSH con contraseña o como root','Rechazado'],['P6','SSH admin sin TOTP','Rechazado'],['P7','Comando no autorizado en sudoers','Denegado y registrado en auditd'],['P8','Lectura del volumen LUKS cerrado','Datos ilegibles']].map(a=>({id:a[0],obj:a[1],esp:a[2],est:'pendiente'}))});
+const DEF={nn:'18',alumno:'Marlon Tabilo'};
+const seed=()=>({meta:{nn:DEF.nn,alumno:DEF.alumno},p:{},d:{},cia:{},hitos:[],tareas:[],reqs:[],cloud:[],nist:[],bit:[],hall:[],rie:[],mej:[],
+pru:[['P1','Acceso a la aplicación desde Internet (80/443)','Aplicación operativa, inserta y lista datos'],['P2','Escaneo nmap a bd desde el exterior','Sin acceso; sin IP pública'],['P3','Conexión web → BD con usuario de aplicación','Exitosa solo desde web-'+DEF.nn],['P4','Salida a Internet desde bd-'+DEF.nn,'Falla'],['P5','SSH con contraseña o como root','Rechazado'],['P6','SSH admin sin TOTP','Rechazado'],['P7','Comando no autorizado en sudoers','Denegado y registrado en auditd'],['P8','Lectura del volumen LUKS cerrado','Datos ilegibles']].map(a=>({id:a[0],obj:a[1],esp:a[2],est:'pendiente'}))});
 let S,tab=0;
 try{S=JSON.parse(localStorage.getItem('ti3062'))}catch(e){}
-S=S||seed();
+function norm(){
+ if(!S||typeof S!=='object'||Array.isArray(S))S=seed();
+ const b=seed();
+ for(const k in b){if(S[k]==null||typeof S[k]!==typeof b[k]||Array.isArray(S[k])!==Array.isArray(b[k]))S[k]=b[k]}
+ if(!String(S.meta.nn||'').trim())S.meta.nn=DEF.nn;
+ if(!String(S.meta.alumno||'').trim())S.meta.alumno=DEF.alumno;
+ S.pru.forEach(x=>{if(x&&typeof x==='object')['obj','esp'].forEach(k=>{if(typeof x[k]==='string')x[k]=x[k].replace(/\bNN\b/g,S.meta.nn)})});
+}
+norm();
 const save=()=>{try{localStorage.setItem('ti3062',JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const gp=(p)=>p.split('.').reduce((o,k)=>o&&o[k],S)||'';
 const sp=(p,v)=>{const a=p.split('.');const l=a.pop();a.reduce((o,k)=>o[k]=o[k]||{},S)[l]=v};
-const NN=()=>String(S.meta.nn||'NN').padStart(2,'0');
+const NN=()=>String(S.meta.nn||DEF.nn).padStart(2,'0');
 function stats(){const t=S.tareas,c=x=>t.filter(a=>a.estado==x).length;
 return{av:t.length?Math.round(c('completada')*100/t.length):0,p:c('pendiente'),e:c('en curso'),c:c('completada'),ci:S.nist.filter(n=>n.est=='implementado').length,ok:S.pru.filter(x=>x.est=='aprobada').length,ko:S.pru.filter(x=>x.est=='fallida').length,r:S.rie.length}}
 function lst(k){const[t,c]=L[k];return`<h2>${t}<span class="n">${S[k].length}</span></h2><div class="w"><table><tr>${c.map(x=>`<th>${x[1]}</th>`).join('')}<th></th></tr>${S[k].map((r,i)=>`<tr>${c.map(x=>`<td>${x[2]=='s'?`<select data-l="${k}" data-i="${i}" data-f="${x[0]}"><option></option>${x[3].map(o=>`<option${r[x[0]]==o?' selected':''}>${o}</option>`).join('')}</select>`:`<input ${x[2]=='date'?'type="date"':''} data-l="${k}" data-i="${i}" data-f="${x[0]}" value="${esc(r[x[0]])}">`}</td>`).join('')}<td><button class="x" aria-label="Eliminar fila" onclick="del('${k}',${i})">✕</button></td></tr>`).join('')}</table></div><button class="g" onclick="add('${k}')">+ Agregar fila</button>`}
@@ -135,14 +145,14 @@ return`<div class="hero"><div class="p ring"><svg viewBox="0 0 120 120"><circle 
 <div><b>${s.ok}<small> / ${s.ko} </small></b><span>pruebas aprobadas / fallidas</span></div>
 <div><b>${s.r}</b><span>riesgos residuales</span></div></div>
 <div class="p"><h2>Mínimos de la pauta<span class="n">${ok}/${all.length}</span></h2><div class="cl">${c.map((k,i)=>k?`<div><h3>${TABS[i][0]}</h3><ul>${k.map(x=>`<li class="${x[1]?'y':''}">${x[0]}</li>`).join('')}</ul></div>`:'').join('')}</div></div>`}
-function render(){navr();document.getElementById('nn').textContent=S.meta.nn?NN():'NN';
-document.getElementById('ttl').innerHTML=`<h1>${TABS[tab][0]}</h1><p>${esc(S.meta.alumno||'Estudiante sin registrar')} · TI3062-${NN()}</p>`;
+function render(keep){navr();document.getElementById('nn').textContent=NN();
+document.getElementById('ttl').innerHTML=`<h1>${TABS[tab][0]}</h1><p>${esc(S.meta.alumno||'Estudiante sin registrar')} · Número de lista: ${NN()} · TI3062-${NN()}</p>`;
 let h='';if(tab==0)h=dash();else{const[,ls=[],tx=[]]=TABS[tab];h=(tx.length?'<div class="f">'+tx.map(f=>`<div class="${f[2]?'fw':''}"><label>${f[1]}</label>${f[2]?`<textarea data-k="${f[0]}">${esc(gp(f[0]))}</textarea>`:`<input data-k="${f[0]}" value="${esc(gp(f[0]))}">`}</div>`).join('')+'</div>':'')+ls.map(lst).join('')}
-document.getElementById('m').innerHTML=h;window.scrollTo(0,0)}
+document.getElementById('m').innerHTML=h;if(!keep)window.scrollTo(0,0)}
 document.addEventListener('input',e=>{const d=e.target.dataset;if(d.k)sp(d.k,e.target.value);else if(d.l)S[d.l][d.i][d.f]=e.target.value;save();navr();if(d.k=='meta.nn')document.getElementById('nn').textContent=NN()});
-const add=k=>{S[k].push({});save();render()},del=(k,i)=>{S[k].splice(i,1);save();render()};
+const add=k=>{S[k].push({});save();render(true)},del=(k,i)=>{S[k].splice(i,1);save();render(true)};
 function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download=`proyecto-${NN()}.json`;a.click()}
-function imp(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{S=Object.assign(seed(),JSON.parse(r.result));save();render()}catch(e){alert('JSON inválido')}};r.readAsText(f)}
+function imp(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{S=Object.assign(seed(),JSON.parse(r.result));norm();save();render()}catch(e){alert('JSON inválido')}};r.readAsText(f)}
 function pdf(){const d=new jspdf.jsPDF(),M=14,n=NN(),s=stats();let y=20;
 const H=t=>{y+=5;if(y>255){d.addPage();y=20}d.setFont('helvetica','bold');d.setFontSize(13);d.text(t,M,y);y+=6};
 const P=(t,b)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(10);d.splitTextToSize(String(t||'—'),182).forEach(l=>{if(y>280){d.addPage();y=20}d.text(l,M,y);y+=5})};
