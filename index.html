@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TI3062 · Sistema de gestión del proyecto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edf0f4;--pn:#fff;--ink:#13203a;--mu:#5d6b82;--ln:#d9dfe8;--ac:#d6112f;--ok:#0b7a6b;--wa:#b26a00;--sb:#13203a;--sf:#e9eef7;--sm:#9fb0cb;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1422;--pn:#131f33;--ink:#e8eef9;--mu:#93a3bd;--ln:#243450;--ac:#ff4d66;--ok:#3ccfb8;--wa:#f0b24d;--sb:#0a101c;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3,.num{font-family:'Bricolage Grotesque','IBM Plex Sans',system-ui,sans-serif;margin:0}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:var(--sb);color:var(--sf);padding:18px 12px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;gap:12px;align-items:center;padding:0 6px}
+.brand .nn{background:var(--ac);color:#fff;font:800 26px 'Bricolage Grotesque',sans-serif;min-width:52px;height:52px;border-radius:12px;display:grid;place-items:center;padding:0 6px}
+.brand b{display:block;font:700 16px 'Bricolage Grotesque',sans-serif}.brand small{color:var(--sm)}
+nav{position:relative;display:flex;flex-direction:column;gap:2px}
+nav::before{content:'';position:absolute;left:12px;top:16px;bottom:16px;width:2px;background:#2a3b5c}
+nav button{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--sm);padding:8px 6px;text-align:left;border-radius:8px;cursor:pointer;font:inherit;position:relative}
+nav button:hover{background:#18284a;color:#fff}
+nav i{width:14px;height:14px;border-radius:50%;background:var(--sb);border:2px solid #3d5078;margin-left:5px;flex:none;z-index:1}
+nav .ok i{background:var(--ok);border-color:var(--ok)}
+nav .on{background:#1d2d4d;color:#fff;font-weight:600}nav .on i{border-color:var(--ac)}nav .on.ok i{border-color:var(--ok)}
+nav small{margin-left:auto;font-size:11px;opacity:.8}
+  .inc-link{display:flex;align-items:center;gap:10px;margin:0 4px;padding:11px 9px;border:1px solid #4b638c;border-radius:9px;background:#203453;color:#fff;text-decoration:none;font-weight:600;transition:background .2s,border-color .2s}
+  .inc-link:hover{background:#2b4773;border-color:#9fb0cb}
+  .inc-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .inc-dot{width:14px;height:14px;border-radius:4px;background:var(--ac);flex:none}
+  .inc-arrow{margin-left:auto;color:#c4d3ed;font-size:18px}
+.sa{margin-top:auto;display:grid;gap:6px}
+.sa button{background:#1d2d4d;color:var(--sf);border:1px solid #2f4470;border-radius:8px;padding:8px;cursor:pointer;font:inherit}.sa button:hover{background:#27406e}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 28px 6px;flex-wrap:wrap}
+.top h1{font-size:30px;font-weight:800}.top p{margin:0;color:var(--mu)}
+.pdf{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:600 14px 'IBM Plex Sans',sans-serif;cursor:pointer}.pdf:hover{filter:brightness(1.1)}
+main{padding:12px 28px 40px;max-width:1240px}
+.p{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:16px;margin-bottom:16px}
+.hero{display:grid;grid-template-columns:210px 1fr;gap:16px}.hero .p{margin:0}
+.ring{position:relative;display:grid;place-items:center}.ring svg{width:170px}
+.rt{fill:none;stroke:var(--ln);stroke-width:10}.rv{fill:none;stroke:var(--ok);stroke-width:10;stroke-linecap:round;transition:stroke-dasharray .6s}
+.rc{position:absolute;text-align:center;display:grid}.rc b{font-size:34px;line-height:1}.rc span{color:var(--mu)}
+.topo svg{width:100%;height:auto;color:var(--ink)}
+.nd{fill:var(--pn);stroke:var(--ln)}.sp{fill:var(--ok);fill-opacity:.09;stroke:var(--ok)}.sv{fill:var(--ink);fill-opacity:.05;stroke:var(--mu)}
+.st{display:flex;flex-wrap:wrap;gap:12px 0;margin:16px 0}.st div{flex:1;min-width:150px;padding:2px 18px;border-left:3px solid var(--ln)}
+.st b{display:block;font:700 28px 'Bricolage Grotesque',sans-serif}.st span{color:var(--mu);font-size:12px}
+.bar{display:flex;height:6px;background:var(--ln);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%}
+h2{font-size:18px;margin:22px 0 10px;display:flex;align-items:center;gap:8px}.p h2{margin-top:0}
+h3{font-size:14px;margin:10px 0 4px}
+.n{background:var(--ink);color:var(--bg);border-radius:20px;font:600 11px 'IBM Plex Sans',sans-serif;padding:1px 8px}
+.cl{columns:3 230px;gap:24px}.cl div{break-inside:avoid}.cl ul{list-style:none;margin:0;padding:0}
+.cl li{padding:1px 0 1px 20px;position:relative;color:var(--mu)}.cl li::before{content:'○';position:absolute;left:0}
+.cl li.y{color:var(--ink)}.cl li.y::before{content:'✓';color:var(--ok);font-weight:700}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px 18px}.fw{grid-column:1/-1}
+label{display:block;margin:12px 0 4px;color:var(--mu);font-size:12px;font-weight:500}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:8px;width:100%}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.w{overflow-x:auto;background:var(--pn);border:1px solid var(--ln);border-radius:12px}
+table{border-collapse:collapse;width:100%}th{background:var(--bg);color:var(--mu);font-weight:600;font-size:12px;text-align:left;padding:8px;white-space:nowrap;border-bottom:1px solid var(--ln)}
+td{padding:3px;min-width:130px;border-bottom:1px solid var(--ln)}td input,td select{border-color:transparent;background:transparent}td input:hover,td select:hover{border-color:var(--ln)}
+td:last-child{min-width:48px}
+.x{background:none;border:0;color:var(--mu);cursor:pointer;font-size:15px;padding:6px 10px;border-radius:6px}.x:hover{color:var(--ac)}
+.g{margin-top:10px;background:var(--pn);color:var(--ink);border:1px dashed var(--mu);border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit}.g:hover{border-color:var(--ac);color:var(--ac)}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{position:static;height:auto}nav{flex-direction:row;overflow-x:auto}nav::before{display:none}nav button{white-space:nowrap}.hero{grid-template-columns:1fr}.top,main{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="app"><aside><div class="brand"><span class="nn" id="nn">NN</span><div><b>TI3062</b><small>Proyecto integrador cloud</small></div></div>
+<nav id="nav" aria-label="Secciones"></nav>
+  <a class="inc-link" href="/incidencias/" aria-label="Abrir Gestión de incidencias">
+    <span class="inc-dot" aria-hidden="true"></span><span>Gestión de incidencias</span><span class="inc-arrow" aria-hidden="true">↗</span>
+  </a>
+<div class="sa"><button onclick="exp()">Exportar JSON</button><button onclick="document.getElementById('f').click()">Importar JSON</button></div>
+<input id="f" type="file" accept=".json" hidden onchange="imp(this.files[0])"></aside>
+<section><div class="top"><div id="ttl"></div><button class="pdf" onclick="pdf()">Generar PDF</button></div><main id="m"></main></section></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+<script>
+const RO=['administración','desarrollo','auditoría'];
+const L={
+hitos:['Hitos',[['nombre','Hito'],['fecha','Fecha','date']]],
+tareas:['Tareas (mín. 10)',[['nombre','Tarea'],['hito','Hito'],['resp','Responsable'],['rol','Rol','s',RO],['inicio','Inicio','date'],['fin','Término','date'],['dep','Dependencia'],['estado','Estado','s',['pendiente','en curso','completada']]]],
+reqs:['Requerimientos (mín. 4 RF y 4 RNF)',[['id','ID (RF-01 / RNF-01)'],['cat','Categoría','s',['funcional','seguridad','disponibilidad','rendimiento']],['desc','Descripción']]],
+cloud:['Alternativas cloud (mín. 2: AWS y otro)',[['prov','Proveedor'],['serv','Servicio equivalente'],['seg','Seguridad'],['disp','Disponibilidad'],['costo','Costo mensual USD'],['fuente','Fuente (calculadora oficial)'],['ben','Beneficios'],['lim','Limitaciones'],['rie','Riesgos']]],
+nist:['Controles NIST SP 800-53 Rev. 5 (mín. 3)',[['cod','Código (AC-6)'],['rie','Riesgo mitigado'],['punto','Punto de aplicación'],['capa','Capa','s',['identidad','red','aplicación','proveedor']],['req','Requerimiento'],['est','Estado','s',['pendiente','implementado']]]],
+bit:['Bitácora de implementación',[['fecha','Fecha','date'],['conf','Configuración realizada'],['resp','Responsable'],['evt','Título evidencia'],['evd','Descripción evidencia'],['ref','Tarea / control']]],
+pru:['Pruebas (P1–P4 obligatorias)',[['id','ID'],['obj','Objetivo'],['cmd','Comando ejecutado'],['esp','Resultado esperado'],['obt','Resultado obtenido'],['cap','Captura (título/ref)'],['nist','Control NIST'],['est','Estado','s',['pendiente','aprobada','fallida']]]],
+hall:['Hallazgos',[['tipo','Tipo','s',['falla','desviación','comportamiento esperado','riesgo']],['desc','Descripción'],['req','RF/RNF'],['nist','Control NIST']]],
+rie:['Riesgos residuales (mín. 3)',[['desc','Riesgo'],['imp','Impacto en continuidad']]],
+mej:['Acciones de mejora (mín. 3)',[['desc','Acción'],['nist','Control NIST']]]};
+const TABS=[
+['Resumen'],
+['Datos',[],[['meta.alumno','Estudiante'],['meta.nn','Número de lista NN (2 dígitos)'],['meta.urlS','URL del sistema (ti3062-NN.pages.dev)'],['meta.urlR','URL del repositorio GitHub']]],
+['Planificación',['hitos','tareas']],
+['Problemática',['reqs'],[['p.ctx','Contexto',1],['p.act','Actores',1],['p.proc','Procesos afectados',1],['p.nec','Necesidades críticas',1],['p.car','3 a 5 características clave (una por línea)',1],['p.dep','Dependencias',1],['p.lim','Limitaciones',1]]],
+['Cloud',['cloud'],[['sel','Selección justificada contra los RF/RNF',1]]],
+['NIST',['nist'],[['nj','Justificación e integración por capas',1]]],
+['Implementación',['bit'],[['d.az','Zona de disponibilidad y justificación',1],['d.resp','Respaldo automatizado (cron) y restauración probada',1],['d.snap','Snapshots de volúmenes',1]]],
+['Validación',['pru','hall']],
+['Cierre',['rie','mej'],[['cia.c','CIA · Confidencialidad: controles',1],['cia.i','CIA · Integridad: controles',1],['cia.d','CIA · Disponibilidad: controles',1],['gob','Coherencia con Gobierno TI (identidad, acceso, monitoreo, continuidad, respaldo)',1]]]];
+const seed=()=>({meta:{},p:{},d:{},cia:{},hitos:[],tareas:[],reqs:[],cloud:[],nist:[],bit:[],hall:[],rie:[],mej:[],
+pru:[['P1','Acceso a la aplicación desde Internet (80/443)','Aplicación operativa, inserta y lista datos'],['P2','Escaneo nmap a bd desde el exterior','Sin acceso; sin IP pública'],['P3','Conexión web → BD con usuario de aplicación','Exitosa solo desde web-NN'],['P4','Salida a Internet desde bd-NN','Falla'],['P5','SSH con contraseña o como root','Rechazado'],['P6','SSH admin sin TOTP','Rechazado'],['P7','Comando no autorizado en sudoers','Denegado y registrado en auditd'],['P8','Lectura del volumen LUKS cerrado','Datos ilegibles']].map(a=>({id:a[0],obj:a[1],esp:a[2],est:'pendiente'}))});
+let S,tab=0;
+try{S=JSON.parse(localStorage.getItem('ti3062'))}catch(e){}
+S=S||seed();
+const save=()=>{try{localStorage.setItem('ti3062',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const gp=(p)=>p.split('.').reduce((o,k)=>o&&o[k],S)||'';
+const sp=(p,v)=>{const a=p.split('.');const l=a.pop();a.reduce((o,k)=>o[k]=o[k]||{},S)[l]=v};
+const NN=()=>String(S.meta.nn||'NN').padStart(2,'0');
+function stats(){const t=S.tareas,c=x=>t.filter(a=>a.estado==x).length;
+return{av:t.length?Math.round(c('completada')*100/t.length):0,p:c('pendiente'),e:c('en curso'),c:c('completada'),ci:S.nist.filter(n=>n.est=='implementado').length,ok:S.pru.filter(x=>x.est=='aprobada').length,ko:S.pru.filter(x=>x.est=='fallida').length,r:S.rie.length}}
+function lst(k){const[t,c]=L[k];return`<h2>${t}<span class="n">${S[k].length}</span></h2><div class="w"><table><tr>${c.map(x=>`<th>${x[1]}</th>`).join('')}<th></th></tr>${S[k].map((r,i)=>`<tr>${c.map(x=>`<td>${x[2]=='s'?`<select data-l="${k}" data-i="${i}" data-f="${x[0]}"><option></option>${x[3].map(o=>`<option${r[x[0]]==o?' selected':''}>${o}</option>`).join('')}</select>`:`<input ${x[2]=='date'?'type="date"':''} data-l="${k}" data-i="${i}" data-f="${x[0]}" value="${esc(r[x[0]])}">`}</td>`).join('')}<td><button class="x" aria-label="Eliminar fila" onclick="del('${k}',${i})">✕</button></td></tr>`).join('')}</table></div><button class="g" onclick="add('${k}')">+ Agregar fila</button>`}
+function chk(){const rf=S.reqs.filter(r=>r.cat=='funcional').length,rn=S.reqs.filter(r=>r.cat&&r.cat!='funcional').length,P=S.p,m=S.meta;
+return[null,[['Nombre y NN',m.alumno&&m.nn],['URL del sistema y del repositorio',m.urlS&&m.urlR]],
+[['3 hitos',S.hitos.length>=3],['10 tareas',S.tareas.length>=10]],
+[['4 requerimientos funcionales',rf>=4],['4 no funcionales',rn>=4],['Contexto y actores',P.ctx&&P.act],['3 a 5 características',P.car&&P.car.trim().split('\n').filter(Boolean).length>=3]],
+[['2 proveedores cloud',S.cloud.length>=2],['Selección justificada',S.sel]],
+[['3 controles NIST',S.nist.length>=3],['Integración por capas',S.nj]],
+[['Bitácora con evidencia',S.bit.length>=1],['Disponibilidad y respaldo',S.d.az&&S.d.resp]],
+[['4 pruebas ejecutadas',S.pru.filter(x=>x.est&&x.est!='pendiente').length>=4],['Hallazgos',S.hall.length>=1]],
+[['3 riesgos residuales',S.rie.length>=3],['3 acciones de mejora',S.mej.length>=3],['Análisis CIA',S.cia.c&&S.cia.i&&S.cia.d]]]}
+function navr(){const c=chk();document.getElementById('nav').innerHTML=TABS.map((t,i)=>{const k=c[i],d=k?k.filter(x=>x[1]).length:0;return`<button class="${i==tab?'on ':''}${k&&d==k.length?'ok':''}" onclick="tab=${i};render()"><i></i>${t[0]}${k?`<small>${d}/${k.length}</small>`:''}</button>`}).join('')}
+function topo(){const n=NN(),c=+n||'NN';return`<svg viewBox="0 0 560 210" role="img" aria-label="Topología de red del proyecto"><g font-size="11" fill="currentColor" font-family="IBM Plex Sans,sans-serif">
+<rect x="6" y="82" width="62" height="34" rx="7" class="nd"/><text x="37" y="103" text-anchor="middle">Internet</text>
+<rect x="84" y="8" width="470" height="194" rx="12" fill="none" stroke="var(--ac)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="98" y="26" font-weight="700" fill="var(--ac)">VPC-${n}  10.${c}.0.0/16</text>
+<rect x="96" y="82" width="62" height="34" rx="7" class="nd"/><text x="127" y="103" text-anchor="middle">IGW-${n}</text>
+<g stroke="var(--mu)" stroke-width="1.5"><path d="M68 99H96M158 99H182"/></g>
+<rect x="182" y="40" width="172" height="146" rx="10" class="sp"/><text x="194" y="58" font-weight="600">Subred pública 10.${c}.1.0/24</text>
+<rect x="198" y="84" width="140" height="48" rx="8" class="nd"/><text x="268" y="105" text-anchor="middle" font-weight="700">web-${n}</text><text x="268" y="120" text-anchor="middle" fill="var(--mu)">aplicación web</text>
+<text x="194" y="174" fill="var(--mu)" font-style="italic">0.0.0.0/0 hacia IGW</text>
+<rect x="382" y="40" width="160" height="146" rx="10" class="sv"/><text x="394" y="58" font-weight="600">Subred privada 10.${c}.2.0/24</text>
+<rect x="396" y="84" width="132" height="48" rx="8" class="nd"/><text x="462" y="105" text-anchor="middle" font-weight="700">bd-${n}</text><text x="462" y="120" text-anchor="middle" fill="var(--mu)">sin IP pública</text>
+<text x="394" y="174" fill="var(--mu)" font-style="italic">sin ruta a Internet</text>
+<path d="M338 108H396" stroke="var(--ok)" stroke-width="2" stroke-dasharray="4 3"/><text x="367" y="100" text-anchor="middle" fill="var(--ok)">BD</text></g></svg>`}
+function dash(){const s=stats(),T=S.tareas.length||1,c=chk(),all=c.slice(1).flat(),ok=all.filter(x=>x[1]).length;
+return`<div class="hero"><div class="p ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="rt"/><circle cx="60" cy="60" r="52" class="rv" stroke-dasharray="${s.av*3.267} 327" transform="rotate(-90 60 60)"/></svg><div class="rc"><b class="num">${s.av}%</b><span>avance</span></div></div><div class="p topo">${topo()}</div></div>
+<div class="p st"><div><b>${s.c}<small> / ${S.tareas.length}</small></b><span>tareas completadas · ${s.e} en curso · ${s.p} pendientes</span><div class="bar" style="padding:0;border:0;min-width:0"><i style="width:${s.c*100/T}%;background:var(--ok)"></i><i style="width:${s.e*100/T}%;background:var(--wa)"></i></div></div>
+<div><b>${s.ci}<small> / ${S.nist.length}</small></b><span>controles implementados</span></div>
+<div><b>${s.ok}<small> / ${s.ko} </small></b><span>pruebas aprobadas / fallidas</span></div>
+<div><b>${s.r}</b><span>riesgos residuales</span></div></div>
+<div class="p"><h2>Mínimos de la pauta<span class="n">${ok}/${all.length}</span></h2><div class="cl">${c.map((k,i)=>k?`<div><h3>${TABS[i][0]}</h3><ul>${k.map(x=>`<li class="${x[1]?'y':''}">${x[0]}</li>`).join('')}</ul></div>`:'').join('')}</div></div>`}
+function render(){navr();document.getElementById('nn').textContent=S.meta.nn?NN():'NN';
+document.getElementById('ttl').innerHTML=`<h1>${TABS[tab][0]}</h1><p>${esc(S.meta.alumno||'Estudiante sin registrar')} · TI3062-${NN()}</p>`;
+let h='';if(tab==0)h=dash();else{const[,ls=[],tx=[]]=TABS[tab];h=(tx.length?'<div class="f">'+tx.map(f=>`<div class="${f[2]?'fw':''}"><label>${f[1]}</label>${f[2]?`<textarea data-k="${f[0]}">${esc(gp(f[0]))}</textarea>`:`<input data-k="${f[0]}" value="${esc(gp(f[0]))}">`}</div>`).join('')+'</div>':'')+ls.map(lst).join('')}
+document.getElementById('m').innerHTML=h;window.scrollTo(0,0)}
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.k)sp(d.k,e.target.value);else if(d.l)S[d.l][d.i][d.f]=e.target.value;save();navr();if(d.k=='meta.nn')document.getElementById('nn').textContent=NN()});
+const add=k=>{S[k].push({});save();render()},del=(k,i)=>{S[k].splice(i,1);save();render()};
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download=`proyecto-${NN()}.json`;a.click()}
+function imp(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{S=Object.assign(seed(),JSON.parse(r.result));save();render()}catch(e){alert('JSON inválido')}};r.readAsText(f)}
+function pdf(){const d=new jspdf.jsPDF(),M=14,n=NN(),s=stats();let y=20;
+const H=t=>{y+=5;if(y>255){d.addPage();y=20}d.setFont('helvetica','bold');d.setFontSize(13);d.text(t,M,y);y+=6};
+const P=(t,b)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(10);d.splitTextToSize(String(t||'—'),182).forEach(l=>{if(y>280){d.addPage();y=20}d.text(l,M,y);y+=5})};
+const T=(h,r)=>{d.autoTable({startY:y,head:[h],body:r.length?r:[h.map(()=>'—')],styles:{fontSize:7.5},headStyles:{fillColor:[200,16,46]},margin:{left:M,right:M}});y=d.lastAutoTable.finalY+4};
+const R=(k,f)=>S[k].map(r=>f.map(x=>r[x]||''));
+d.setFontSize(22);d.setFont('helvetica','bold');d.text('Proyecto Integrador TI3062',M,60);d.setFontSize(14);d.text('Seguridad en Infraestructura Cloud y Redes',M,70);y=90;
+[['Estudiante',S.meta.alumno],['Número de lista',n],['Fecha de generación',new Date().toLocaleDateString('es-CL')],['URL del sistema',S.meta.urlS],['URL del repositorio',S.meta.urlR]].forEach(a=>{P(a[0]+': '+(a[1]||'—'))});
+d.addPage();y=14;
+H('1. Planificación y gestión');P(`Avance: ${s.av}% · Tareas: ${s.p} pendientes, ${s.e} en curso, ${s.c} completadas`);
+T(['Hito','Fecha'],R('hitos',['nombre','fecha']));
+T(['Rol','Tarea','Responsable','Hito','Inicio','Término','Dependencia','Estado'],[...S.tareas].sort((a,b)=>(a.rol||'').localeCompare(b.rol||'')).map(r=>['rol','nombre','resp','hito','inicio','fin','dep','estado'].map(x=>r[x]||'')));
+H('2. Problemática y requerimientos');[['Contexto','ctx'],['Actores','act'],['Procesos afectados','proc'],['Necesidades críticas','nec'],['Características clave','car'],['Dependencias','dep'],['Limitaciones','lim']].forEach(a=>{P(a[0],1);P(S.p[a[1]])});
+T(['ID','Categoría','Descripción'],R('reqs',['id','cat','desc']));
+H('3. Alternativas cloud');T(['Proveedor','Servicio','Seguridad','Disponibilidad','Costo/mes','Fuente','Beneficios','Limitaciones','Riesgos'],R('cloud',['prov','serv','seg','disp','costo','fuente','ben','lim','rie']));P('Selección y justificación',1);P(S.sel);
+H('4. Controles NIST SP 800-53 Rev. 5');T(['Código','Riesgo','Punto','Capa','Requerimiento','Estado'],R('nist',['cod','rie','punto','capa','req','est']));
+P('Controles por capa: '+['identidad','red','aplicación','proveedor'].map(c=>c+' '+S.nist.filter(x=>x.capa==c).length).join(' · '));P('Justificación e integración por capas',1);P(S.nj);
+H('5. Implementación');P(`Topología: VPC-${n} 10.${+n||'NN'}.0.0/16 · subred pública 10.${+n||'NN'}.1.0/24 (ruta 0.0.0.0/0 → IGW-${n}) · subred privada 10.${+n||'NN'}.2.0/24 (sin salida a Internet) · instancias web-${n} y bd-${n}`);
+T(['Security Group','Entrada','Origen'],[[`sg-web-${n}`,'80/443','0.0.0.0/0'],[`sg-web-${n}`,'22','IP de administración'],[`sg-bd-${n}`,'3306/5432',`sg-web-${n}`],[`sg-bd-${n}`,'22',`web-${n} (bastión)`]]);
+[['Zona de disponibilidad','az'],['Respaldo y restauración','resp'],['Snapshots','snap']].forEach(a=>{P(a[0],1);P(S.d[a[1]])});
+T(['Fecha','Configuración','Responsable','Evidencia','Descripción','Ref.'],R('bit',['fecha','conf','resp','evt','evd','ref']));
+H('6. Validación');T(['ID','Objetivo','Comando','Esperado','Obtenido','Captura','NIST','Estado'],R('pru',['id','obj','cmd','esp','obt','cap','nist','est']));
+T(['Tipo','Hallazgo','RF/RNF','NIST'],R('hall',['tipo','desc','req','nist']));
+H('7. Evaluación final');[['CIA · Confidencialidad','c'],['CIA · Integridad','i'],['CIA · Disponibilidad','d']].forEach(a=>{P(a[0],1);P(S.cia[a[1]])});
+T(['Riesgo residual','Impacto'],R('rie',['desc','imp']));P('Coherencia con Gobierno TI',1);P(S.gob);T(['Acción de mejora','NIST'],R('mej',['desc','nist']));
+const N=d.getNumberOfPages();for(let i=2;i<=N;i++){d.setPage(i);d.setFontSize(8);d.text(`TI3062-${n} · página ${i-1}/${N-1}`,M,290)}
+d.save(`informe-ti3062-${n}.pdf`)}
+render();
+</script></body></html>
