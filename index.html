@@ -167,10 +167,21 @@ T(['Hito','Fecha'],R('hitos',['nombre','fecha']));
 T(['Rol','Tarea','Responsable','Hito','Inicio','Término','Dependencia','Estado'],[...S.tareas].sort((a,b)=>(a.rol||'').localeCompare(b.rol||'')).map(r=>['rol','nombre','resp','hito','inicio','fin','dep','estado'].map(x=>r[x]||'')));
 H('2. Problemática y requerimientos');[['Contexto','ctx'],['Actores','act'],['Procesos afectados','proc'],['Necesidades críticas','nec'],['Características clave','car'],['Dependencias','dep'],['Limitaciones','lim']].forEach(a=>{P(a[0],1);P(S.p[a[1]])});
 T(['ID','Categoría','Descripción'],R('reqs',['id','cat','desc']));
-H('3. Alternativas cloud');T(['Proveedor','Servicio','Seguridad','Disponibilidad','Costo/mes','Fuente','Beneficios','Limitaciones','Riesgos'],R('cloud',['prov','serv','seg','disp','costo','fuente','ben','lim','rie']));P('Selección y justificación',1);P(S.sel);
+H('3. Alternativas cloud');
+// Las nueve columnas anteriores hacian ilegible la comparacion en formato A4.
+// Se usa una ficha vertical por proveedor para preservar todo el contenido.
+S.cloud.forEach((r,i)=>{
+  if(y>224){d.addPage();y=20}
+  P(`${i+1}. ${r.prov||'Proveedor'}`,1);
+  [['Servicio',r.serv],['Seguridad',r.seg],['Disponibilidad',r.disp],['Costo mensual',r.costo],['Fuente',r.fuente],['Beneficios',r.ben],['Limitaciones',r.lim],['Riesgos',r.rie]].forEach(([label,value])=>{
+    P(label+':',1);P(value||'No informado');
+  });
+  y+=4;
+});
+P('Selección y justificación',1);P(S.sel);
 H('4. Controles NIST SP 800-53 Rev. 5');T(['Código','Riesgo','Punto','Capa','Requerimiento','Estado'],R('nist',['cod','rie','punto','capa','req','est']));
 P('Controles por capa: '+['identidad','red','aplicación','proveedor'].map(c=>c+' '+S.nist.filter(x=>x.capa==c).length).join(' · '));P('Justificación e integración por capas',1);P(S.nj);
-H('5. Implementación');P(`Topología: VPC-${n} 10.${+n||'NN'}.0.0/16 · subred pública 10.${+n||'NN'}.1.0/24 (ruta 0.0.0.0/0 → IGW-${n}) · subred privada 10.${+n||'NN'}.2.0/24 (sin salida a Internet) · instancias web-${n} y bd-${n}`);
+H('5. Implementación');P(`Topología: VPC-${n} 10.${+n||'NN'}.0.0/16 · subred pública 10.${+n||'NN'}.1.0/24 (ruta 0.0.0.0/0 hacia IGW-${n}) · subred privada 10.${+n||'NN'}.2.0/24 (sin salida a Internet) · instancias web-${n} y bd-${n}`);
 T(['Security Group','Entrada','Origen'],[[`sg-web-${n}`,'80','0.0.0.0/0'],[`sg-web-${n}`,'22','IP de administración'],[`sg-bd-${n}`,'3306',`sg-web-${n}`],[`sg-bd-${n}`,'22',`sg-web-${n} (bastión)`]]);
 [['Zona de disponibilidad','az'],['Respaldo y restauración','resp'],['Snapshots','snap']].forEach(a=>{P(a[0],1);P(S.d[a[1]])});
 T(['Fecha','Configuración','Responsable','Evidencia','Descripción','Ref.'],R('bit',['fecha','conf','resp','evt','evd','ref']));

@@ -25,7 +25,7 @@
     "d": "Apache/PHP y MariaDB en EC2, respaldos programados, restauración comprobada y snapshots EBS. Riesgo residual: una sola AZ, sin balanceador ni recuperación automática."
   },
   "gob": "Modalidad de evaluación confirmada por el docente: trabajo individual, con defensa oral centrada en explicar la problemática de Distribuidora Andes SpA, el flujo de la aplicación, las tecnologías utilizadas y su justificación. El PDF exportado desde el sistema de gestión es el entregable documental; no se requiere un informe Word separado con capturas. Se describen las configuraciones realmente implementadas y se distingue entre pruebas ejecutadas y no ejecutadas. Se aplicaron controles de mínimo privilegio, segmentación, MFA, auditoría, cifrado y recuperación.",
-  "sel": "AWS fue la plataforma implementada por disponibilidad del laboratorio académico y por su integración de VPC, EC2, Security Groups y EBS. Azure VM/VNet/NSG ofrece alternativas comparables. No se presenta una cotización mensual validada: los costos requieren cálculo con región, instancia, almacenamiento y transferencia reales. En la defensa se justificará la elección de AWS por el laboratorio disponible y por la separación entre web pública y base privada.",
+  "sel": "Se eligió AWS porque el laboratorio AWS Academy permitió implementar VPC, EC2, Security Groups y EBS. Como referencia de cómputo 24/7 (730 h/mes), dos t3.micro Linux en us-east-1 suman aproximadamente USD 15,18/mes; dos B1s Linux en Azure East US también rondan USD 15,18/mes, pero no son equivalentes en vCPU. No es un costo total ni una cotización oficial: faltan discos, IP, snapshots, transferencia y condiciones de créditos. Se requiere validar con calculadoras oficiales antes de usarlo como presupuesto empresarial.",
   "nj": "AC-6: usuarios y permisos limitados (Linux, sudoers y app18). IA-2: acceso administrativo con ED25519 y TOTP. SC-7: VPC, subredes, Security Groups y nftables. AU-2: auditd. SC-28: LUKS. CP-9: respaldo SQL y restauración. SI-10: validación de campos del formulario PHP.",
   "hitos": [
     {
@@ -84,7 +84,7 @@
       "resp": "Marlon Tabilo",
       "inicio": "2026-12-09",
       "fin": "2026-12-10",
-      "dep": ""
+      "dep": "Diseñar VPC y segmentación"
     },
     {
       "nombre": "Desplegar web-18 con Apache y PHP",
@@ -94,7 +94,7 @@
       "resp": "Marlon Tabilo",
       "inicio": "2026-12-10",
       "fin": "2026-12-10",
-      "dep": ""
+      "dep": "Crear VPC, subredes y Security Groups"
     },
     {
       "nombre": "Configurar bd-18 y MariaDB",
@@ -104,7 +104,7 @@
       "resp": "Marlon Tabilo",
       "inicio": "2026-12-10",
       "fin": "2026-12-10",
-      "dep": ""
+      "dep": "Crear VPC, subredes y Security Groups"
     },
     {
       "nombre": "Implementar formulario y listado de incidencias",
@@ -114,7 +114,7 @@
       "resp": "Marlon Tabilo",
       "inicio": "2026-12-10",
       "fin": "2026-12-10",
-      "dep": ""
+      "dep": "Configurar bd-18 y MariaDB"
     },
     {
       "nombre": "Configurar usuarios, sudoers, auditd, SSH, MFA y nftables",
@@ -124,7 +124,7 @@
       "resp": "Marlon Tabilo",
       "inicio": "2026-12-10",
       "fin": "2026-12-11",
-      "dep": ""
+      "dep": "Implementar formulario y listado de incidencias"
     },
     {
       "nombre": "Cifrar volumen LUKS y configurar respaldo",
@@ -134,7 +134,7 @@
       "resp": "Marlon Tabilo",
       "inicio": "2026-12-11",
       "fin": "2026-12-11",
-      "dep": ""
+      "dep": "Configurar usuarios, sudoers, auditd, SSH, MFA y nftables"
     },
     {
       "nombre": "Restaurar base y crear snapshots",
@@ -144,7 +144,7 @@
       "resp": "Marlon Tabilo",
       "inicio": "2026-12-11",
       "fin": "2026-12-11",
-      "dep": ""
+      "dep": "Cifrar volumen LUKS y configurar respaldo"
     },
     {
       "nombre": "Registrar resultados reales de pruebas P1-P8 y explicar las no ejecutadas",
@@ -154,7 +154,7 @@
       "resp": "Marlon Tabilo",
       "inicio": "2026-12-11",
       "fin": "2026-12-11",
-      "dep": ""
+      "dep": "Restaurar base y crear snapshots"
     },
     {
       "nombre": "Revisar PDF final y preparar defensa",
@@ -164,7 +164,7 @@
       "resp": "Marlon Tabilo",
       "inicio": "2026-12-11",
       "fin": "2026-12-11",
-      "dep": ""
+      "dep": "Registrar resultados reales de pruebas P1-P8 y explicar las no ejecutadas"
     }
   ],
   "reqs": [
@@ -225,10 +225,10 @@
       "serv": "EC2, VPC, Security Groups, EBS",
       "seg": "Segmentación y filtrado; controles en Ubuntu",
       "disp": "Una AZ en la implementación",
-      "costo": "Pendiente de cotización oficial",
-      "fuente": "AWS Pricing Calculator (por completar)",
+      "costo": "USD 15,18/mes (solo cómputo estimado: 2 EC2 t3.micro Linux x 730 h x USD 0,0104/h; supuesto de comparación, no factura)",
+      "fuente": "AWS EC2 On-Demand: https://aws.amazon.com/ec2/pricing/on-demand/ ; tarifa de referencia us-east-1 USD 0,0104/h; no se guardó cotización de AWS Pricing Calculator.",
       "ben": "Entorno AWS Academy disponible",
-      "lim": "Una AZ, costos y cuotas de laboratorio",
+      "lim": "Estimación solo de cómputo; excluye EBS, snapshots, IPv4 pública, transferencia, impuestos y posibles créditos/recargos de CPU. Una AZ y cuotas de laboratorio.",
       "rie": "Interrupción de AZ o presupuesto"
     },
     {
@@ -236,10 +236,10 @@
       "serv": "Virtual Machines, VNet, NSG, Managed Disks",
       "seg": "Segmentación y filtrado equivalentes",
       "disp": "Zonas disponibles según región",
-      "costo": "Pendiente de cotización oficial",
-      "fuente": "Azure Pricing Calculator (por completar)",
+      "costo": "USD 15,18/mes (solo cómputo de referencia: 2 VM B1s Linux x 730 h x USD 0,0104/h; no desplegadas)",
+      "fuente": "Tarifa pública orientativa B1s East US: https://www.azurespeed.com/AzureVmPricing/Standard_B1s ; validar en https://azure.microsoft.com/pricing/calculator/ . No se guardó cotización oficial.",
       "ben": "Servicios equivalentes",
-      "lim": "No implementado en este laboratorio",
+      "lim": "Comparación orientativa: B1s (1 vCPU) no equivale exactamente a t3.micro (2 vCPU); excluye discos, red, IP pública e impuestos. Azure no fue implementado.",
       "rie": "Costos y configuración por validar"
     }
   ],
@@ -380,7 +380,7 @@
     },
     {
       "id": "P2",
-      "obj": "P2. Escaneo externo con Nmap (no ejecutado; explicación oral del aislamiento)",
+      "obj": "Escaneo externo Nmap (no ejecutado)",
       "cmd": "No se ejecutó Nmap. En la defensa se explica el aislamiento por subred privada, ausencia de IP pública, Security Groups y tabla de rutas.",
       "esp": "En un escaneo externo autorizado, la base no debería estar accesible directamente.",
       "obt": "Sin resultado de Nmap. Se comprobó por separado el aislamiento mediante P4 y la configuración de red.",
@@ -430,7 +430,7 @@
     },
     {
       "id": "P7",
-      "obj": "P7. Sudo no autorizado de dev18 (no ejecutado; explicación oral de roles)",
+      "obj": "Sudo no autorizado dev18 (no ejecutado)",
       "cmd": "No se realizó intento de sudo como dev18. Se explicará la configuración de grupos, permisos sudoers y auditd.",
       "esp": "Un comando no autorizado debe rechazarse y quedar registrado.",
       "obt": "No hay resultado de ejecución de P7. Se configuraron usuarios, sudoers y auditd.",
@@ -451,26 +451,20 @@
   ],
   "hall": [
     {
-      "tipo": "riesgo",
-      "desc": "Algunas pruebas de la pauta original no se ejecutaron (P2 con Nmap y P7 con dev18). En la modalidad de defensa oral se explicarán los controles asociados y sus límites, sin presentar resultados ni capturas inexistentes.",
-      "req": "RNF-02",
-      "nist": "AU-2 / IA-2"
+      "tipo": "limitación de validación",
+      "desc": "P2 (Nmap) y P7 (sudo de dev18) no fueron ejecutadas. La defensa individual se centra en explicar los controles y el flujo; no se presentan resultados inexistentes.",
+      "req": "RNF-01",
+      "nist": "SC-7 / AU-2"
     },
     {
-      "tipo": "riesgo",
-      "desc": "Una sola AZ y sin HTTPS en el servidor EC2; requiere mejora para producción.",
+      "tipo": "riesgo residual",
+      "desc": "Una sola zona de disponibilidad y aplicación de incidencias por HTTP sin TLS; son mejoras necesarias para producción.",
       "req": "RNF-01",
       "nist": "SC-7"
     },
     {
       "tipo": "comportamiento esperado",
-      "desc": "bd-18 sin salida directa a Internet tras retirar el proxy temporal.",
-      "req": "RNF-01",
-      "nist": "SC-7"
-    },
-    {
-      "tipo": "desviación",
-      "desc": "Algunas pruebas de la pauta original no se ejecutaron (P2 con Nmap y P7 con dev18). En la modalidad de defensa oral se explicarán los controles asociados y sus límites, sin presentar resultados ni capturas inexistentes.",
+      "desc": "bd-18 sin salida directa a Internet tras retirar el proxy temporal; se observó timeout de curl sin proxy.",
       "req": "RNF-01",
       "nist": "SC-7"
     }
@@ -491,24 +485,20 @@
   ],
   "mej": [
     {
-      "desc": "Implementar HTTPS con certificado y redirección segura.",
+      "desc": "Implementar HTTPS/TLS para el módulo de incidencias en AWS.",
       "nist": "SC-8"
     },
     {
-      "desc": "Agregar alta disponibilidad entre AZ y monitoreo con alertas.",
+      "desc": "Agregar alta disponibilidad en otra AZ y monitoreo con alertas.",
       "nist": "CP-10"
     },
     {
-      "desc": "Supervisar cron, rotar respaldos y probar restauraciones periódicas.",
+      "desc": "Supervisar ejecución de cron y estado de montaje LUKS; repetir restauraciones periódicas.",
       "nist": "CP-9"
     },
     {
-      "desc": "Completar P2/P7 y evidencias específicas de P5/P6.",
-      "nist": "AU-2 / IA-2"
-    },
-    {
-      "desc": "Si se requiere una validación técnica posterior, ejecutar P2 y P7 en un entorno autorizado y documentar sus resultados reales.",
-      "nist": "SC-7 / AU-2"
+      "desc": "Si se solicita validación técnica posterior, ejecutar P2 y P7 y completar evidencias específicas de P5/P6.",
+      "nist": "SC-7 / AU-2 / IA-2"
     }
   ]
 }
