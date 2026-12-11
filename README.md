@@ -89,7 +89,7 @@ ti3062-18/
 
 ## Publicación
 
-- **Cloudflare Pages (sistema de gestión):** [Sitio publicado](https://5f6e2bdf.ti3062-18-marlon.pages.dev)
+- **Cloudflare Pages (sistema de gestión):** [Sitio publicado](https://ti3062-18-6kv.pages.dev/)
 - **AWS EC2 (incidencias):** el módulo `/incidencias/` se ejecuta en `web-18`. Su DNS público puede cambiar al reiniciar el laboratorio AWS Academy.
 
 **Nota:** la publicación estática en Cloudflare Pages no ejecuta PHP. El enlace a incidencias debe dirigir al servidor EC2 actual y se debe comprobar antes de la defensa.
