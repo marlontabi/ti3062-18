@@ -1,88 +1,109 @@
-# Proyecto Integrador Cloud TI3062
+# TI3062 · Proyecto Integrador Cloud | NN 18
 
-## Evaluación 4 - NN 18
+**Estudiante:** Marlon Tabilo  
+**Institución:** INACAP  
+**Caso académico:** Distribuidora Andes SpA (**empresa ficticia**)
 
-Proyecto académico desarrollado para la asignatura TI3062 de INACAP.
+## Descripción del proyecto
 
-## Descripción
+Distribuidora Andes SpA es una empresa ficticia dedicada a la distribución de abarrotes. Para el caso académico se plantea que necesita centralizar el registro de incidencias informáticas y proteger la información del negocio. Se implementó una solución en AWS con un servidor web público y una base de datos privada, junto con controles de acceso, auditoría, cifrado y recuperación.
 
-Implementación de una infraestructura segura en Amazon Web Services (AWS), utilizando Ubuntu Server 24.04 LTS, Apache, PHP y MariaDB.
+El proyecto incluye **dos componentes distintos**:
 
-El proyecto incluye una aplicación web de gestión de incidencias informáticas y un sistema de gestión del proyecto.
+1. **Sistema de gestión TI3062 (`index.html`)**: planificación, requerimientos, controles NIST, bitácora, pruebas, riesgos y exportación de PDF/JSON. Se publica como sitio estático en Cloudflare Pages y utiliza almacenamiento local del navegador (`localStorage`).
+2. **Gestión de incidencias (`incidencias/index.php`)**: formulario PHP para registrar y listar incidencias, conectado a MariaDB alojada en AWS. Esta aplicación se ejecuta en EC2, **no** en Cloudflare Pages.
 
-## Arquitectura AWS
+## Arquitectura implementada
 
-- VPC: VPC-18
-- Red principal: 10.18.0.0/16
-- Subred pública: 10.18.1.0/24
-- Subred privada: 10.18.2.0/24
-- Servidor web: web-18
-- Servidor de base de datos: bd-18
+| Componente | Configuración |
+|---|---|
+| VPC | `VPC-18` · `10.18.0.0/16` |
+| Subred pública | `10.18.1.0/24` |
+| Subred privada | `10.18.2.0/24` |
+| Servidor web | EC2 `web-18` · IP privada `10.18.1.110` · Ubuntu Server, Apache y PHP |
+| Servidor de base de datos | EC2 `bd-18` · IP privada `10.18.2.83` · Ubuntu Server y MariaDB |
+| Base de datos | `ti3062_18` |
+| Tablas relacionadas | `categorias` e `incidencias` |
+| Conexión web → BD | TCP `3306`, restringida desde `sg-web-18` |
+
+> **Versión de Ubuntu:** se utilizó una versión reciente de Ubuntu Server. La versión exacta debe confirmarse en ambas instancias con `cat /etc/os-release` antes de documentarla.
+
+### Flujo de una incidencia
+
+1. El usuario abre el módulo de incidencias alojado en `web-18`.
+2. Apache recibe la solicitud HTTP y PHP valida los datos del formulario.
+3. PHP consulta o inserta registros en MariaDB a través de la red privada, por TCP 3306.
+4. MariaDB almacena la incidencia y la relaciona con una categoría mediante clave foránea.
+5. PHP presenta el listado actualizado al usuario.
+
+El navegador **no accede directamente a MariaDB**.
 
 ## Tecnologías utilizadas
 
-- Amazon Web Services (AWS)
-- Amazon EC2
-- Ubuntu Server 24.04 LTS
-- Apache HTTP Server
-- PHP
-- MariaDB
-- HTML, CSS y JavaScript
-- GitHub
+- **AWS:** VPC, subredes, Internet Gateway, EC2, Security Groups, EBS y snapshots.
+- **Ubuntu Server:** sistema operativo de ambas instancias.
+- **Apache + PHP:** servidor web y lógica de la aplicación dinámica.
+- **MariaDB:** almacenamiento relacional de incidencias.
+- **HTML, CSS y JavaScript:** interfaz del sistema de gestión.
+- **GitHub:** repositorio del código fuente.
+- **Cloudflare Pages:** publicación del sistema de gestión estático.
 
-## Seguridad implementada
+## Seguridad y recuperación
 
-- Security Groups
-- Segmentación de red
-- SSH con claves ED25519
-- Autenticación multifactor TOTP
-- Firewall nftables
-- Auditoría con auditd
-- Cifrado de almacenamiento LUKS
-- Respaldos y restauración de MariaDB
-- Snapshots de Amazon EBS
+- Segmentación entre subred pública y privada; `bd-18` sin IP pública ni salida directa a Internet.
+- Reglas de **Security Groups** y firewall **nftables**.
+- Acceso SSH con claves **ED25519** y autenticación multifactor **TOTP** para administración.
+- Grupos y usuarios Linux con permisos diferenciados y configuración de `sudoers`.
+- Auditoría mediante **auditd**.
+- Volumen EBS adicional protegido con **LUKS** para respaldos SQL.
+- Respaldo diario programado con **cron**, comprobación de integridad y restauración de prueba en `ti3062_18_restore`.
+- Snapshots manuales EBS de ambas instancias.
 
-## Aplicaciones
+> La ejecución diaria automática debe supervisarse; el volumen LUKS debe estar abierto y montado para que el respaldo se guarde correctamente.
 
-### Sistema de gestión del proyecto
+## Validaciones realizadas
 
-Archivo: index.html
+| Prueba | Estado |
+|---|---|
+| P1 · Registro y consulta de incidencias | Completada |
+| P2 · Escaneo externo con Nmap | Pendiente, no ejecutada |
+| P3 · Comunicación web → MariaDB | Completada |
+| P4 · BD sin salida directa a Internet | Completada |
+| P5 · Rechazo SSH root/contraseña | Parcial; falta evidencia diferenciada |
+| P6 · Rechazo administrativo sin TOTP | Parcial; falta evidencia concluyente del rechazo por segundo factor |
+| P7 · Sudo no autorizado de `dev18` | Pendiente, no ejecutada |
+| P8 · LUKS cerrado y respaldos inaccesibles | Completada |
 
-Permite administrar la planificación, los controles NIST, las evidencias y las pruebas de seguridad.
-
-Incluye exportación de información mediante PDF y JSON.
-
-### Gestión de incidencias
-
-Archivo: incidencias/index.php
-
-Aplicación PHP conectada a MariaDB que permite:
-
-- Registrar incidencias informáticas.
-- Seleccionar categorías.
-- Almacenar registros.
-- Consultar las incidencias registradas.
-
-Base de datos: ti3062_18
-
-Tablas:
-- categorias
-- incidencias
+No se presentan como aprobadas pruebas que no fueron ejecutadas.
 
 ## Estructura del repositorio
 
-- index.html: sistema de gestión del proyecto.
-- incidencias/index.php: aplicación dinámica PHP.
-- README.md: documentación general.
+```text
+ti3062-18/
+├── index.html                # Sistema de gestión y exportación PDF/JSON
+├── incidencias/
+│   └── index.php            # Aplicación PHP conectada a MariaDB
+└── README.md                # Documentación del proyecto
+```
+
+## Publicación
+
+- **Cloudflare Pages (sistema de gestión):** [Sitio publicado](https://5f6e2bdf.ti3062-18-marlon.pages.dev)
+- **AWS EC2 (incidencias):** el módulo `/incidencias/` se ejecuta en `web-18`. Su DNS público puede cambiar al reiniciar el laboratorio AWS Academy.
+
+**Nota:** la publicación estática en Cloudflare Pages no ejecuta PHP. El enlace a incidencias debe dirigir al servidor EC2 actual y se debe comprobar antes de la defensa.
 
 ## Seguridad de credenciales
 
-Las credenciales de MariaDB se almacenan fuera del directorio público del servidor.
+El archivo de configuración de conexión de la aplicación (`/etc/ti3062/db.php`) se mantiene fuera del directorio web. **No se deben publicar** contraseñas, claves `.pem`, claves ED25519 privadas, archivos `.env` con secretos ni respaldos que contengan datos sensibles.
 
-No se incluyen claves privadas, contraseñas ni archivos de configuración sensibles en este repositorio.
+## Limitaciones y mejoras futuras
 
-## Estado del proyecto
+- La arquitectura usa una sola zona de disponibilidad, sin alta disponibilidad entre AZ.
+- La aplicación de incidencias utiliza HTTP; se recomienda implementar HTTPS/TLS.
+- Se recomienda supervisar los respaldos automáticos, probar restauraciones periódicas y añadir monitoreo centralizado.
+- Quedan pendientes P2, P7 y la mejora de evidencias de P5/P6.
 
-Infraestructura AWS implementada y aplicación dinámica funcional.
+---
 
-Proyecto desarrollado con fines académicos.
+**Proyecto académico TI3062 · NN 18.** Los datos de Distribuidora Andes SpA corresponden a un escenario ficticio; la infraestructura descrita fue implementada para el laboratorio de evaluación.
