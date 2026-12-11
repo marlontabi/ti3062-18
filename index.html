@@ -63,7 +63,7 @@ td:last-child{min-width:48px}
 </style></head><body>
 <div class="app"><aside><div class="brand"><span class="nn" id="nn">18</span><div><b>TI3062</b><small>Proyecto integrador cloud</small></div></div>
 <nav id="nav" aria-label="Secciones"></nav>
-  <a class="inc-link" href="incidencias/" aria-label="Abrir Gestión de incidencias">
+  <a class="inc-link" href="http://ec2-32-200-169-251.compute-1.amazonaws.com/incidencias/" aria-label="Abrir Gestión de incidencias">
     <span class="inc-dot" aria-hidden="true"></span><span>Gestión de incidencias</span><span class="inc-arrow" aria-hidden="true">↗</span>
   </a>
 <div class="sa"><button onclick="exp()">Exportar JSON</button><button onclick="document.getElementById('f').click()">Importar JSON</button></div>
@@ -96,7 +96,7 @@ const TABS=[
 ['Cierre',['rie','mej'],[['cia.c','CIA · Confidencialidad: controles',1],['cia.i','CIA · Integridad: controles',1],['cia.d','CIA · Disponibilidad: controles',1],['gob','Coherencia con Gobierno TI (identidad, acceso, monitoreo, continuidad, respaldo)',1]]]];
 const DEF={nn:'18',alumno:'Marlon Tabilo'};
 const seed=()=>({meta:{nn:DEF.nn,alumno:DEF.alumno},p:{},d:{},cia:{},hitos:[],tareas:[],reqs:[],cloud:[],nist:[],bit:[],hall:[],rie:[],mej:[],
-pru:[['P1','Acceso a la aplicación desde Internet (80/443)','Aplicación operativa, inserta y lista datos'],['P2','Escaneo nmap a bd desde el exterior','Sin acceso; sin IP pública'],['P3','Conexión web → BD con usuario de aplicación','Exitosa solo desde web-'+DEF.nn],['P4','Salida a Internet desde bd-'+DEF.nn,'Falla'],['P5','SSH con contraseña o como root','Rechazado'],['P6','SSH admin sin TOTP','Rechazado'],['P7','Comando no autorizado en sudoers','Denegado y registrado en auditd'],['P8','Lectura del volumen LUKS cerrado','Datos ilegibles']].map(a=>({id:a[0],obj:a[1],esp:a[2],est:'pendiente'}))});
+pru:[['P1','Acceso a la aplicación desde Internet (HTTP 80)','Aplicación operativa, inserta y lista datos'],['P2','Escaneo nmap a bd desde el exterior','Sin acceso; sin IP pública'],['P3','Conexión web → BD con usuario de aplicación','Exitosa solo desde web-'+DEF.nn],['P4','Salida a Internet desde bd-'+DEF.nn,'Falla'],['P5','SSH con contraseña o como root','Rechazado'],['P6','SSH admin sin TOTP','Rechazado'],['P7','Comando no autorizado en sudoers','Denegado y registrado en auditd'],['P8','Lectura del volumen LUKS cerrado','Datos ilegibles']].map(a=>({id:a[0],obj:a[1],esp:a[2],est:'pendiente'}))});
 let S,tab=0;
 try{S=JSON.parse(localStorage.getItem('ti3062'))}catch(e){}
 function norm(){
@@ -139,7 +139,7 @@ function topo(){const n=NN(),c=+n||'NN';return`<svg viewBox="0 0 560 210" role="
 <text x="394" y="174" fill="var(--mu)" font-style="italic">sin ruta a Internet</text>
 <path d="M338 108H396" stroke="var(--ok)" stroke-width="2" stroke-dasharray="4 3"/><text x="367" y="100" text-anchor="middle" fill="var(--ok)">BD</text></g></svg>`}
 function dash(){const s=stats(),T=S.tareas.length||1,c=chk(),all=c.slice(1).flat(),ok=all.filter(x=>x[1]).length;
-return`<div class="hero"><div class="p ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="rt"/><circle cx="60" cy="60" r="52" class="rv" stroke-dasharray="${s.av*3.267} 327" transform="rotate(-90 60 60)"/></svg><div class="rc"><b class="num">${s.av}%</b><span>avance</span></div></div><div class="p topo">${topo()}</div></div>
+return`${JSON.stringify(S).match(/\[SIMULADO\]|Versión de demostración/i)?'<div class="p" style="border-color:var(--wa);color:var(--wa)"><b>Atención:</b> Hay datos simulados en el proyecto. Corrígelos antes de generar el PDF definitivo.</div>':''}<div class="hero"><div class="p ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="rt"/><circle cx="60" cy="60" r="52" class="rv" stroke-dasharray="${s.av*3.267} 327" transform="rotate(-90 60 60)"/></svg><div class="rc"><b class="num">${s.av}%</b><span>avance</span></div></div><div class="p topo">${topo()}</div></div>
 <div class="p st"><div><b>${s.c}<small> / ${S.tareas.length}</small></b><span>tareas completadas · ${s.e} en curso · ${s.p} pendientes</span><div class="bar" style="padding:0;border:0;min-width:0"><i style="width:${s.c*100/T}%;background:var(--ok)"></i><i style="width:${s.e*100/T}%;background:var(--wa)"></i></div></div>
 <div><b>${s.ci}<small> / ${S.nist.length}</small></b><span>controles implementados</span></div>
 <div><b>${s.ok}<small> / ${s.ko} </small></b><span>pruebas aprobadas / fallidas</span></div>
@@ -161,6 +161,7 @@ const R=(k,f)=>S[k].map(r=>f.map(x=>r[x]||''));
 d.setFontSize(22);d.setFont('helvetica','bold');d.text('Proyecto Integrador TI3062',M,60);d.setFontSize(14);d.text('Seguridad en Infraestructura Cloud y Redes',M,70);y=90;
 [['Estudiante',S.meta.alumno],['Número de lista',n],['Fecha de generación',new Date().toLocaleDateString('es-CL')],['URL del sistema',S.meta.urlS],['URL del repositorio',S.meta.urlR]].forEach(a=>{P(a[0]+': '+(a[1]||'—'))});
 d.addPage();y=14;
+if(JSON.stringify(S).match(/\[SIMULADO\]|Versión de demostración/i)){P('ADVERTENCIA: existen datos simulados o de demostración. Revisar antes de entregar.',1);y+=5}
 H('1. Planificación y gestión');P(`Avance: ${s.av}% · Tareas: ${s.p} pendientes, ${s.e} en curso, ${s.c} completadas`);
 T(['Hito','Fecha'],R('hitos',['nombre','fecha']));
 T(['Rol','Tarea','Responsable','Hito','Inicio','Término','Dependencia','Estado'],[...S.tareas].sort((a,b)=>(a.rol||'').localeCompare(b.rol||'')).map(r=>['rol','nombre','resp','hito','inicio','fin','dep','estado'].map(x=>r[x]||'')));
@@ -170,7 +171,7 @@ H('3. Alternativas cloud');T(['Proveedor','Servicio','Seguridad','Disponibilidad
 H('4. Controles NIST SP 800-53 Rev. 5');T(['Código','Riesgo','Punto','Capa','Requerimiento','Estado'],R('nist',['cod','rie','punto','capa','req','est']));
 P('Controles por capa: '+['identidad','red','aplicación','proveedor'].map(c=>c+' '+S.nist.filter(x=>x.capa==c).length).join(' · '));P('Justificación e integración por capas',1);P(S.nj);
 H('5. Implementación');P(`Topología: VPC-${n} 10.${+n||'NN'}.0.0/16 · subred pública 10.${+n||'NN'}.1.0/24 (ruta 0.0.0.0/0 → IGW-${n}) · subred privada 10.${+n||'NN'}.2.0/24 (sin salida a Internet) · instancias web-${n} y bd-${n}`);
-T(['Security Group','Entrada','Origen'],[[`sg-web-${n}`,'80/443','0.0.0.0/0'],[`sg-web-${n}`,'22','IP de administración'],[`sg-bd-${n}`,'3306/5432',`sg-web-${n}`],[`sg-bd-${n}`,'22',`web-${n} (bastión)`]]);
+T(['Security Group','Entrada','Origen'],[[`sg-web-${n}`,'80','0.0.0.0/0'],[`sg-web-${n}`,'22','IP de administración'],[`sg-bd-${n}`,'3306',`sg-web-${n}`],[`sg-bd-${n}`,'22',`sg-web-${n} (bastión)`]]);
 [['Zona de disponibilidad','az'],['Respaldo y restauración','resp'],['Snapshots','snap']].forEach(a=>{P(a[0],1);P(S.d[a[1]])});
 T(['Fecha','Configuración','Responsable','Evidencia','Descripción','Ref.'],R('bit',['fecha','conf','resp','evt','evd','ref']));
 H('6. Validación');T(['ID','Objetivo','Comando','Esperado','Obtenido','Captura','NIST','Estado'],R('pru',['id','obj','cmd','esp','obt','cap','nist','est']));
