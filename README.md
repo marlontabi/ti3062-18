@@ -28,7 +28,7 @@ El proyecto incluye **dos componentes distintos**:
 | Conexión web → BD | TCP `3306`, restringida desde `sg-web-18` |
 
 > **Versión de Ubuntu:** se utilizó una versión reciente de Ubuntu Server. La versión exacta debe confirmarse en ambas instancias con `cat /etc/os-release` antes de documentarla.
-## Diagrama de arquitectura y flujo del sistema
+## Diagrama de flujo del sistema
 
 El siguiente diagrama representa el funcionamiento de la solución
 implementada para Distribuidora Andes SpA.
