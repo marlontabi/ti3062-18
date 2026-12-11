@@ -2,7 +2,7 @@
   "meta": {
     "nn": "18",
     "alumno": "Marlon Tabilo",
-    "urlS": "https://5f6e2bdf.ti3062-18-marlon.pages.dev",
+    "urlS": "https://ti3062-18-6kv.pages.dev/",
     "urlR": "https://github.com/marlontabi/ti3062-18"
   },
   "p": {
@@ -24,8 +24,8 @@
     "i": "MariaDB relacional con clave foránea categorias-incidencias; validación de formularios y consultas preparadas; permisos limitados app18; comprobación de integridad de respaldo y restauración.",
     "d": "Apache/PHP y MariaDB en EC2, respaldos programados, restauración comprobada y snapshots EBS. Riesgo residual: una sola AZ, sin balanceador ni recuperación automática."
   },
-  "gob": "Controles de Gobierno TI: separación de funciones mediante grupos administradores18, desarrolladores18 y auditores18; mínimo privilegio en sudoers y MariaDB; auditoría auditd; segmentación de red; respaldos cifrados y recuperación comprobada. P2 y P7 quedaron sin ejecutar y se documentan como pendientes.",
-  "sel": "AWS fue la plataforma implementada por disponibilidad del laboratorio académico y por su integración de VPC, EC2, Security Groups y EBS. Azure VM/VNet/NSG ofrece alternativas comparables. No se presenta una cotización mensual validada: los costos requieren cálculo con región, instancia, almacenamiento y transferencia reales.",
+  "gob": "Modalidad de evaluación confirmada por el docente: trabajo individual, con defensa oral centrada en explicar la problemática de Distribuidora Andes SpA, el flujo de la aplicación, las tecnologías utilizadas y su justificación. El PDF exportado desde el sistema de gestión es el entregable documental; no se requiere un informe Word separado con capturas. Se describen las configuraciones realmente implementadas y se distingue entre pruebas ejecutadas y no ejecutadas. Se aplicaron controles de mínimo privilegio, segmentación, MFA, auditoría, cifrado y recuperación.",
+  "sel": "AWS fue la plataforma implementada por disponibilidad del laboratorio académico y por su integración de VPC, EC2, Security Groups y EBS. Azure VM/VNet/NSG ofrece alternativas comparables. No se presenta una cotización mensual validada: los costos requieren cálculo con región, instancia, almacenamiento y transferencia reales. En la defensa se justificará la elección de AWS por el laboratorio disponible y por la separación entre web pública y base privada.",
   "nj": "AC-6: usuarios y permisos limitados (Linux, sudoers y app18). IA-2: acceso administrativo con ED25519 y TOTP. SC-7: VPC, subredes, Security Groups y nftables. AU-2: auditd. SC-28: LUKS. CP-9: respaldo SQL y restauración. SI-10: validación de campos del formulario PHP.",
   "hitos": [
     {
@@ -147,7 +147,7 @@
       "dep": ""
     },
     {
-      "nombre": "Ejecutar y documentar pruebas P1-P8",
+      "nombre": "Registrar resultados reales de pruebas P1-P8 y explicar las no ejecutadas",
       "hito": "H4 Validación y entrega",
       "rol": "auditoría",
       "estado": "en curso",
@@ -380,11 +380,11 @@
     },
     {
       "id": "P2",
-      "obj": "Escaneo externo a bd-18",
-      "cmd": "No ejecutado",
-      "esp": "BD no expuesta públicamente",
-      "obt": "Pendiente: no se realizó Nmap",
-      "cap": "Sin evidencia",
+      "obj": "P2. Escaneo externo con Nmap (no ejecutado; explicación oral del aislamiento)",
+      "cmd": "No se ejecutó Nmap. En la defensa se explica el aislamiento por subred privada, ausencia de IP pública, Security Groups y tabla de rutas.",
+      "esp": "En un escaneo externo autorizado, la base no debería estar accesible directamente.",
+      "obt": "Sin resultado de Nmap. Se comprobó por separado el aislamiento mediante P4 y la configuración de red.",
+      "cap": "No hay captura Nmap; no se presenta como prueba ejecutada.",
       "nist": "SC-7",
       "est": "pendiente"
     },
@@ -413,7 +413,7 @@
       "obj": "SSH root y contraseña rechazados",
       "cmd": "Intento SSH root; comprobación de sshd",
       "esp": "Acceso rechazado",
-      "obt": "Rechazo root observado; prueba diferenciada de contraseña no concluyente",
+      "obt": "Se configuró PermitRootLogin no y PasswordAuthentication no; se observó rechazo de root. No se verificó por separado una prueba completa de rechazo por contraseña.",
       "cap": "Captura rechazo root",
       "nist": "IA-2",
       "est": "pendiente"
@@ -423,18 +423,18 @@
       "obj": "SSH admin sin TOTP",
       "cmd": "Intento SSH BatchMode=yes",
       "esp": "Segundo factor obligatorio",
-      "obt": "MFA con TOTP funciona; rechazo mostrado como publickey no prueba ausencia de TOTP",
+      "obt": "Se confirmó acceso administrativo con ED25519 y TOTP. La captura de Permission denied (publickey) no permite atribuir de forma concluyente el rechazo a la falta de TOTP.",
       "cap": "Captura de acceso MFA; rechazo por revisar",
       "nist": "IA-2",
       "est": "pendiente"
     },
     {
       "id": "P7",
-      "obj": "Sudo no autorizado de dev18",
-      "cmd": "No ejecutado",
-      "esp": "Denegación registrada",
-      "obt": "Pendiente: no se ejecutó la prueba con dev18",
-      "cap": "Sin evidencia",
+      "obj": "P7. Sudo no autorizado de dev18 (no ejecutado; explicación oral de roles)",
+      "cmd": "No se realizó intento de sudo como dev18. Se explicará la configuración de grupos, permisos sudoers y auditd.",
+      "esp": "Un comando no autorizado debe rechazarse y quedar registrado.",
+      "obt": "No hay resultado de ejecución de P7. Se configuraron usuarios, sudoers y auditd.",
+      "cap": "No hay captura de intento rechazado.",
       "nist": "AU-2",
       "est": "pendiente"
     },
@@ -452,7 +452,7 @@
   "hall": [
     {
       "tipo": "riesgo",
-      "desc": "P2 y P7 no se ejecutaron antes del cierre; P5/P6 requieren evidencia más concluyente.",
+      "desc": "Algunas pruebas de la pauta original no se ejecutaron (P2 con Nmap y P7 con dev18). En la modalidad de defensa oral se explicarán los controles asociados y sus límites, sin presentar resultados ni capturas inexistentes.",
       "req": "RNF-02",
       "nist": "AU-2 / IA-2"
     },
@@ -465,6 +465,12 @@
     {
       "tipo": "comportamiento esperado",
       "desc": "bd-18 sin salida directa a Internet tras retirar el proxy temporal.",
+      "req": "RNF-01",
+      "nist": "SC-7"
+    },
+    {
+      "tipo": "desviación",
+      "desc": "Algunas pruebas de la pauta original no se ejecutaron (P2 con Nmap y P7 con dev18). En la modalidad de defensa oral se explicarán los controles asociados y sus límites, sin presentar resultados ni capturas inexistentes.",
       "req": "RNF-01",
       "nist": "SC-7"
     }
@@ -499,6 +505,10 @@
     {
       "desc": "Completar P2/P7 y evidencias específicas de P5/P6.",
       "nist": "AU-2 / IA-2"
+    },
+    {
+      "desc": "Si se requiere una validación técnica posterior, ejecutar P2 y P7 en un entorno autorizado y documentar sus resultados reales.",
+      "nist": "SC-7 / AU-2"
     }
   ]
 }
