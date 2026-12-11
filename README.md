@@ -1,6 +1,6 @@
 # TI3062 · Proyecto Integrador Cloud | NN 18
 
-**Estudiante y único responsable:** Marlon Tabilo  
+**Estudiante* Marlon Tabilo  
 **Modalidad:** Trabajo individual  
 **Institución:** INACAP  
 **Caso académico:** Distribuidora Andes SpA (**empresa ficticia**)
