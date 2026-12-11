@@ -1,0 +1,504 @@
+{
+  "meta": {
+    "nn": "18",
+    "alumno": "Marlon Tabilo",
+    "urlS": "https://5f6e2bdf.ti3062-18-marlon.pages.dev",
+    "urlR": "https://github.com/marlontabi/ti3062-18"
+  },
+  "p": {
+    "ctx": "Distribuidora Andes SpA (empresa ficticia para el caso académico) es una distribuidora de abarrotes ubicada en Santiago, con aproximadamente 45 trabajadores, bodega y área comercial. Actualmente recibe incidencias informáticas por correo, mensajería y planillas, lo que dificulta su seguimiento, trazabilidad y recuperación. Se propone un registro centralizado de incidencias mediante una aplicación PHP alojada en AWS, con MariaDB aislada en una subred privada. El sistema de gestión TI3062 se publica por separado en Cloudflare Pages.",
+    "act": "Trabajadores de bodega y área comercial que reportan incidencias; técnico de soporte; administrador de infraestructura; jefatura de operaciones y auditor interno. Todos son roles definidos para el escenario ficticio.",
+    "proc": "Recepción y clasificación de incidencias; atención del soporte informático a bodega y área comercial; seguimiento de incidentes que afectan facturación y despacho; consulta de registros y recuperación ante fallas.",
+    "nec": "Centralizar incidencias informáticas de Distribuidora Andes SpA; registrar categoría, título y descripción; permitir consulta de registros; proteger MariaDB del acceso público; administrar servidores de forma segura y mantener respaldos recuperables.",
+    "car": "Formulario de incidencias con categorías\nBase MariaDB privada sin IP pública\nAcceso administrativo SSH con ED25519 y MFA TOTP\nRespaldos SQL en volumen cifrado LUKS\nSistema de gestión con exportación PDF y JSON",
+    "dep": "AWS Academy, EC2 Ubuntu, Apache, PHP, MariaDB, GitHub y Cloudflare Pages. Instalación temporal de paquetes de la BD mediante proxy Squid retirado posteriormente.",
+    "lim": "Una sola zona de disponibilidad; infraestructura académica de capacidad limitada; HTTP sin HTTPS configurado en EC2; respaldos automáticos requieren LUKS abierto y montado; versión exacta de Ubuntu pendiente de confirmar. Los antecedentes de la empresa y sus 45 trabajadores son supuestos del caso ficticio, no datos verificados de una empresa real."
+  },
+  "d": {
+    "az": "Se utilizó una zona de disponibilidad para simplificar el laboratorio y limitar costos. No ofrece alta disponibilidad entre AZ; sería una mejora futura.",
+    "resp": "Se configuró script de respaldo de MariaDB ti3062_18 mediante cron diario, guardado en /mnt/seguro18/backups sobre volumen LUKS. Se comprobó integridad y restauración en ti3062_18_restore. No se ha verificado todavía la ejecución automática en días sucesivos.",
+    "snap": "Se crearon snapshots EBS de los volúmenes raíz de web-18 y bd-18. Son snapshots manuales; no se configuró automatización semanal."
+  },
+  "cia": {
+    "c": "Subred privada para bd-18, Security Groups, nftables, credenciales fuera del directorio web, permisos por rol, SSH ED25519, MFA y LUKS para respaldos.",
+    "i": "MariaDB relacional con clave foránea categorias-incidencias; validación de formularios y consultas preparadas; permisos limitados app18; comprobación de integridad de respaldo y restauración.",
+    "d": "Apache/PHP y MariaDB en EC2, respaldos programados, restauración comprobada y snapshots EBS. Riesgo residual: una sola AZ, sin balanceador ni recuperación automática."
+  },
+  "gob": "Controles de Gobierno TI: separación de funciones mediante grupos administradores18, desarrolladores18 y auditores18; mínimo privilegio en sudoers y MariaDB; auditoría auditd; segmentación de red; respaldos cifrados y recuperación comprobada. P2 y P7 quedaron sin ejecutar y se documentan como pendientes.",
+  "sel": "AWS fue la plataforma implementada por disponibilidad del laboratorio académico y por su integración de VPC, EC2, Security Groups y EBS. Azure VM/VNet/NSG ofrece alternativas comparables. No se presenta una cotización mensual validada: los costos requieren cálculo con región, instancia, almacenamiento y transferencia reales.",
+  "nj": "AC-6: usuarios y permisos limitados (Linux, sudoers y app18). IA-2: acceso administrativo con ED25519 y TOTP. SC-7: VPC, subredes, Security Groups y nftables. AU-2: auditd. SC-28: LUKS. CP-9: respaldo SQL y restauración. SI-10: validación de campos del formulario PHP.",
+  "hitos": [
+    {
+      "nombre": "H1 Análisis y diseño",
+      "fecha": "2026-12-09"
+    },
+    {
+      "nombre": "H2 Infraestructura y aplicación",
+      "fecha": "2026-12-10"
+    },
+    {
+      "nombre": "H3 Seguridad y recuperación",
+      "fecha": "2026-12-11"
+    },
+    {
+      "nombre": "H4 Validación y entrega",
+      "fecha": "2026-12-11"
+    }
+  ],
+  "tareas": [
+    {
+      "nombre": "Definir problemática y requerimientos",
+      "hito": "H1 Análisis y diseño",
+      "rol": "administración",
+      "estado": "completada",
+      "resp": "Marlon Tabilo",
+      "inicio": "2026-12-09",
+      "fin": "2026-12-09",
+      "dep": ""
+    },
+    {
+      "nombre": "Comparar alternativas cloud",
+      "hito": "H1 Análisis y diseño",
+      "rol": "administración",
+      "estado": "completada",
+      "resp": "Marlon Tabilo",
+      "inicio": "2026-12-09",
+      "fin": "2026-12-09",
+      "dep": ""
+    },
+    {
+      "nombre": "Diseñar VPC y segmentación",
+      "hito": "H1 Análisis y diseño",
+      "rol": "administración",
+      "estado": "completada",
+      "resp": "Marlon Tabilo",
+      "inicio": "2026-12-09",
+      "fin": "2026-12-09",
+      "dep": ""
+    },
+    {
+      "nombre": "Crear VPC, subredes y Security Groups",
+      "hito": "H2 Infraestructura y aplicación",
+      "rol": "administración",
+      "estado": "completada",
+      "resp": "Marlon Tabilo",
+      "inicio": "2026-12-09",
+      "fin": "2026-12-10",
+      "dep": ""
+    },
+    {
+      "nombre": "Desplegar web-18 con Apache y PHP",
+      "hito": "H2 Infraestructura y aplicación",
+      "rol": "desarrollo",
+      "estado": "completada",
+      "resp": "Marlon Tabilo",
+      "inicio": "2026-12-10",
+      "fin": "2026-12-10",
+      "dep": ""
+    },
+    {
+      "nombre": "Configurar bd-18 y MariaDB",
+      "hito": "H2 Infraestructura y aplicación",
+      "rol": "desarrollo",
+      "estado": "completada",
+      "resp": "Marlon Tabilo",
+      "inicio": "2026-12-10",
+      "fin": "2026-12-10",
+      "dep": ""
+    },
+    {
+      "nombre": "Implementar formulario y listado de incidencias",
+      "hito": "H2 Infraestructura y aplicación",
+      "rol": "desarrollo",
+      "estado": "completada",
+      "resp": "Marlon Tabilo",
+      "inicio": "2026-12-10",
+      "fin": "2026-12-10",
+      "dep": ""
+    },
+    {
+      "nombre": "Configurar usuarios, sudoers, auditd, SSH, MFA y nftables",
+      "hito": "H3 Seguridad y recuperación",
+      "rol": "administración",
+      "estado": "completada",
+      "resp": "Marlon Tabilo",
+      "inicio": "2026-12-10",
+      "fin": "2026-12-11",
+      "dep": ""
+    },
+    {
+      "nombre": "Cifrar volumen LUKS y configurar respaldo",
+      "hito": "H3 Seguridad y recuperación",
+      "rol": "administración",
+      "estado": "completada",
+      "resp": "Marlon Tabilo",
+      "inicio": "2026-12-11",
+      "fin": "2026-12-11",
+      "dep": ""
+    },
+    {
+      "nombre": "Restaurar base y crear snapshots",
+      "hito": "H3 Seguridad y recuperación",
+      "rol": "administración",
+      "estado": "completada",
+      "resp": "Marlon Tabilo",
+      "inicio": "2026-12-11",
+      "fin": "2026-12-11",
+      "dep": ""
+    },
+    {
+      "nombre": "Ejecutar y documentar pruebas P1-P8",
+      "hito": "H4 Validación y entrega",
+      "rol": "auditoría",
+      "estado": "en curso",
+      "resp": "Marlon Tabilo",
+      "inicio": "2026-12-11",
+      "fin": "2026-12-11",
+      "dep": ""
+    },
+    {
+      "nombre": "Revisar PDF final y preparar defensa",
+      "hito": "H4 Validación y entrega",
+      "rol": "auditoría",
+      "estado": "en curso",
+      "resp": "Marlon Tabilo",
+      "inicio": "2026-12-11",
+      "fin": "2026-12-11",
+      "dep": ""
+    }
+  ],
+  "reqs": [
+    {
+      "id": "RF-01",
+      "cat": "funcional",
+      "desc": "Registrar incidencias con título y descripción"
+    },
+    {
+      "id": "RF-02",
+      "cat": "funcional",
+      "desc": "Clasificar incidencias mediante categorías"
+    },
+    {
+      "id": "RF-03",
+      "cat": "funcional",
+      "desc": "Consultar y listar incidencias almacenadas"
+    },
+    {
+      "id": "RF-04",
+      "cat": "funcional",
+      "desc": "Registrar fecha de creación de incidencias"
+    },
+    {
+      "id": "RF-05",
+      "cat": "funcional",
+      "desc": "Validar campos obligatorios y proteger la inserción SQL"
+    },
+    {
+      "id": "RNF-01",
+      "cat": "seguridad",
+      "desc": "Mantener MariaDB en subred privada sin IPv4 pública"
+    },
+    {
+      "id": "RNF-02",
+      "cat": "seguridad",
+      "desc": "Restringir acceso a BD desde web-18 y aplicar mínimo privilegio"
+    },
+    {
+      "id": "RNF-03",
+      "cat": "seguridad",
+      "desc": "Administración por clave SSH y MFA TOTP"
+    },
+    {
+      "id": "RNF-04",
+      "cat": "disponibilidad",
+      "desc": "Realizar respaldo SQL y probar restauración"
+    },
+    {
+      "id": "RNF-05",
+      "cat": "seguridad",
+      "desc": "Cifrar los respaldos mediante LUKS"
+    }
+  ],
+  "cloud": [
+    {
+      "prov": "AWS",
+      "serv": "EC2, VPC, Security Groups, EBS",
+      "seg": "Segmentación y filtrado; controles en Ubuntu",
+      "disp": "Una AZ en la implementación",
+      "costo": "Pendiente de cotización oficial",
+      "fuente": "AWS Pricing Calculator (por completar)",
+      "ben": "Entorno AWS Academy disponible",
+      "lim": "Una AZ, costos y cuotas de laboratorio",
+      "rie": "Interrupción de AZ o presupuesto"
+    },
+    {
+      "prov": "Microsoft Azure",
+      "serv": "Virtual Machines, VNet, NSG, Managed Disks",
+      "seg": "Segmentación y filtrado equivalentes",
+      "disp": "Zonas disponibles según región",
+      "costo": "Pendiente de cotización oficial",
+      "fuente": "Azure Pricing Calculator (por completar)",
+      "ben": "Servicios equivalentes",
+      "lim": "No implementado en este laboratorio",
+      "rie": "Costos y configuración por validar"
+    }
+  ],
+  "nist": [
+    {
+      "cod": "AC-6",
+      "rie": "Privilegios excesivos",
+      "punto": "Usuarios Linux, sudoers y MariaDB app18",
+      "capa": "identidad",
+      "req": "RNF-02",
+      "est": "implementado"
+    },
+    {
+      "cod": "IA-2",
+      "rie": "Acceso administrativo no autorizado",
+      "punto": "SSH ED25519 y TOTP admin18",
+      "capa": "identidad",
+      "req": "RNF-03",
+      "est": "implementado"
+    },
+    {
+      "cod": "SC-7",
+      "rie": "Exposición de la base de datos",
+      "punto": "VPC, Security Groups, nftables",
+      "capa": "red",
+      "req": "RNF-01",
+      "est": "implementado"
+    },
+    {
+      "cod": "AU-2",
+      "rie": "Falta de trazabilidad",
+      "punto": "auditd en ambas instancias",
+      "capa": "identidad",
+      "req": "RNF-02",
+      "est": "implementado"
+    },
+    {
+      "cod": "SC-28",
+      "rie": "Lectura de respaldos",
+      "punto": "LUKS en EBS adicional de bd-18",
+      "capa": "proveedor",
+      "req": "RNF-05",
+      "est": "implementado"
+    },
+    {
+      "cod": "CP-9",
+      "rie": "Pérdida de información",
+      "punto": "Respaldos SQL y restauración",
+      "capa": "proveedor",
+      "req": "RNF-04",
+      "est": "implementado"
+    },
+    {
+      "cod": "SI-10",
+      "rie": "Datos malformados o inyección SQL",
+      "punto": "Validación PHP y consultas preparadas",
+      "capa": "aplicación",
+      "req": "RF-05",
+      "est": "implementado"
+    }
+  ],
+  "bit": [
+    {
+      "fecha": "2026-12-09",
+      "conf": "VPC-18 y subredes",
+      "resp": "Marlon Tabilo",
+      "evt": "Mapa VPC y rutas",
+      "evd": "VPC 10.18.0.0/16, pública 10.18.1.0/24, privada 10.18.2.0/24",
+      "ref": "SC-7"
+    },
+    {
+      "fecha": "2026-12-10",
+      "conf": "EC2 Ubuntu web-18 y bd-18",
+      "resp": "Marlon Tabilo",
+      "evt": "Instancias EC2",
+      "evd": "Web 10.18.1.110 y BD 10.18.2.83 sin IP pública",
+      "ref": "SC-7"
+    },
+    {
+      "fecha": "2026-12-10",
+      "conf": "Aplicación PHP y MariaDB",
+      "resp": "Marlon Tabilo",
+      "evt": "Registro de incidencia",
+      "evd": "Formulario, listado y tablas categorias/incidencias",
+      "ref": "RF-01"
+    },
+    {
+      "fecha": "2026-12-10",
+      "conf": "Usuarios, sudoers, SSH ED25519 y MFA",
+      "resp": "Marlon Tabilo",
+      "evt": "Acceso administrativo",
+      "evd": "Acceso administrativo probado; rechazo sin TOTP no concluyente",
+      "ref": "AC-6 / IA-2"
+    },
+    {
+      "fecha": "2026-12-11",
+      "conf": "auditd y nftables",
+      "resp": "Marlon Tabilo",
+      "evt": "Reglas y auditoría",
+      "evd": "Servicios configurados en ambas instancias",
+      "ref": "AU-2 / SC-7"
+    },
+    {
+      "fecha": "2026-12-11",
+      "conf": "Cifrado LUKS",
+      "resp": "Marlon Tabilo",
+      "evt": "Volumen cifrado",
+      "evd": "Cierre y reapertura con respaldos recuperados",
+      "ref": "SC-28"
+    },
+    {
+      "fecha": "2026-12-11",
+      "conf": "Respaldo SQL y restauración",
+      "resp": "Marlon Tabilo",
+      "evt": "Restauración ti3062_18_restore",
+      "evd": "Integridad y conteos de registros comparados",
+      "ref": "CP-9"
+    },
+    {
+      "fecha": "2026-12-11",
+      "conf": "Snapshots EBS",
+      "resp": "Marlon Tabilo",
+      "evt": "Instantáneas EC2",
+      "evd": "Snapshots manuales web-18 y bd-18",
+      "ref": "CP-9"
+    }
+  ],
+  "pru": [
+    {
+      "id": "P1",
+      "obj": "Registro y consulta desde Internet",
+      "cmd": "Formulario POST en /incidencias/",
+      "esp": "Inserta y lista registros",
+      "obt": "Incidencia registrada y visible en listado",
+      "cap": "Captura de aplicación PHP",
+      "nist": "SI-10",
+      "est": "aprobada"
+    },
+    {
+      "id": "P2",
+      "obj": "Escaneo externo a bd-18",
+      "cmd": "No ejecutado",
+      "esp": "BD no expuesta públicamente",
+      "obt": "Pendiente: no se realizó Nmap",
+      "cap": "Sin evidencia",
+      "nist": "SC-7",
+      "est": "pendiente"
+    },
+    {
+      "id": "P3",
+      "obj": "Comunicación web-18 a MariaDB",
+      "cmd": "Conexión PHP a 10.18.2.83:3306",
+      "esp": "Conexión permitida desde web-18",
+      "obt": "Inserción y consulta MariaDB funcional",
+      "cap": "Captura de formulario y registros",
+      "nist": "AC-6",
+      "est": "aprobada"
+    },
+    {
+      "id": "P4",
+      "obj": "BD sin salida directa a Internet",
+      "cmd": "curl --noproxy '*' --connect-timeout 8 https://aws.amazon.com",
+      "esp": "Falla de conexión",
+      "obt": "Timeout después de ~8 segundos, sin proxy",
+      "cap": "Captura de terminal bd-18",
+      "nist": "SC-7",
+      "est": "aprobada"
+    },
+    {
+      "id": "P5",
+      "obj": "SSH root y contraseña rechazados",
+      "cmd": "Intento SSH root; comprobación de sshd",
+      "esp": "Acceso rechazado",
+      "obt": "Rechazo root observado; prueba diferenciada de contraseña no concluyente",
+      "cap": "Captura rechazo root",
+      "nist": "IA-2",
+      "est": "pendiente"
+    },
+    {
+      "id": "P6",
+      "obj": "SSH admin sin TOTP",
+      "cmd": "Intento SSH BatchMode=yes",
+      "esp": "Segundo factor obligatorio",
+      "obt": "MFA con TOTP funciona; rechazo mostrado como publickey no prueba ausencia de TOTP",
+      "cap": "Captura de acceso MFA; rechazo por revisar",
+      "nist": "IA-2",
+      "est": "pendiente"
+    },
+    {
+      "id": "P7",
+      "obj": "Sudo no autorizado de dev18",
+      "cmd": "No ejecutado",
+      "esp": "Denegación registrada",
+      "obt": "Pendiente: no se ejecutó la prueba con dev18",
+      "cap": "Sin evidencia",
+      "nist": "AU-2",
+      "est": "pendiente"
+    },
+    {
+      "id": "P8",
+      "obj": "LUKS cerrado impide lectura de respaldos",
+      "cmd": "umount; cryptsetup close; comprobar acceso; reabrir",
+      "esp": "Respaldo inaccesible cerrado",
+      "obt": "Cierre comprobado; respaldos reaparecen al reabrir",
+      "cap": "Capturas LUKS cerrado y abierto",
+      "nist": "SC-28",
+      "est": "aprobada"
+    }
+  ],
+  "hall": [
+    {
+      "tipo": "riesgo",
+      "desc": "P2 y P7 no se ejecutaron antes del cierre; P5/P6 requieren evidencia más concluyente.",
+      "req": "RNF-02",
+      "nist": "AU-2 / IA-2"
+    },
+    {
+      "tipo": "riesgo",
+      "desc": "Una sola AZ y sin HTTPS en el servidor EC2; requiere mejora para producción.",
+      "req": "RNF-01",
+      "nist": "SC-7"
+    },
+    {
+      "tipo": "comportamiento esperado",
+      "desc": "bd-18 sin salida directa a Internet tras retirar el proxy temporal.",
+      "req": "RNF-01",
+      "nist": "SC-7"
+    }
+  ],
+  "rie": [
+    {
+      "desc": "Caída de la única zona de disponibilidad",
+      "imp": "Interrupción de web y base de datos hasta recuperación."
+    },
+    {
+      "desc": "HTTP sin TLS en la aplicación de incidencias",
+      "imp": "Riesgo de exposición del tráfico entre navegador y web."
+    },
+    {
+      "desc": "Respaldo diario depende de LUKS abierto y montado",
+      "imp": "Tras reinicio podría omitirse una ejecución hasta desbloquear el volumen."
+    }
+  ],
+  "mej": [
+    {
+      "desc": "Implementar HTTPS con certificado y redirección segura.",
+      "nist": "SC-8"
+    },
+    {
+      "desc": "Agregar alta disponibilidad entre AZ y monitoreo con alertas.",
+      "nist": "CP-10"
+    },
+    {
+      "desc": "Supervisar cron, rotar respaldos y probar restauraciones periódicas.",
+      "nist": "CP-9"
+    },
+    {
+      "desc": "Completar P2/P7 y evidencias específicas de P5/P6.",
+      "nist": "AU-2 / IA-2"
+    }
+  ]
+}
