@@ -1,6 +1,7 @@
 # TI3062 · Proyecto Integrador Cloud | NN 18
 
-**Estudiante:** Marlon Tabilo  
+**Estudiante y único responsable:** Marlon Tabilo  
+**Modalidad:** Trabajo individual  
 **Institución:** INACAP  
 **Caso académico:** Distribuidora Andes SpA (**empresa ficticia**)
 
@@ -106,4 +107,4 @@ El archivo de configuración de conexión de la aplicación (`/etc/ti3062/db.php
 
 ---
 
-**Proyecto académico TI3062 · NN 18.** Los datos de Distribuidora Andes SpA corresponden a un escenario ficticio; la infraestructura descrita fue implementada para el laboratorio de evaluación.
+**Trabajo individual académico TI3062 · NN 18.** Los datos de Distribuidora Andes SpA corresponden a un escenario ficticio; la infraestructura descrita fue implementada para el laboratorio de evaluación.
