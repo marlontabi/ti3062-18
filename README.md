@@ -28,7 +28,25 @@ El proyecto incluye **dos componentes distintos**:
 | Conexión web → BD | TCP `3306`, restringida desde `sg-web-18` |
 
 > **Versión de Ubuntu:** se utilizó una versión reciente de Ubuntu Server. La versión exacta debe confirmarse en ambas instancias con `cat /etc/os-release` antes de documentarla.
+## Diagrama de arquitectura y flujo del sistema
 
+El siguiente diagrama representa el funcionamiento de la solución
+implementada para Distribuidora Andes SpA.
+
+<img width="2720" height="2560" alt="flujo_simplificado_incidencias_aws" src="https://github.com/user-attachments/assets/03151a93-9c07-47a1-928e-5f4fea84242c" />
+
+### Explicación del flujo
+
+1. El usuario accede al sistema de gestión publicado en Cloudflare Pages.
+2. Desde el sistema de gestión puede abrir la aplicación de incidencias alojada en AWS.
+3. Apache y PHP reciben y procesan las solicitudes del usuario.
+4. PHP se comunica con MariaDB mediante TCP 3306 dentro de la VPC.
+5. MariaDB almacena las incidencias y devuelve los resultados al servidor web.
+6. PHP presenta el listado actualizado al usuario.
+7. Los respaldos de MariaDB se almacenan en un volumen EBS cifrado mediante LUKS.
+
+La base de datos permanece en una subred privada,
+sin acceso directo desde Internet.
 ### Flujo de una incidencia
 
 1. El usuario abre el módulo de incidencias alojado en `web-18`.
